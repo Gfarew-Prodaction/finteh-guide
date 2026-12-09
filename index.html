@@ -6,8 +6,8 @@
   <meta name="description" content="Как работает FinTeh: исходники на Python, примеры HTTP-запросов и симулятор балансировки.">
   <title>FinTeh — как работает HTTP-прокси</title>
   <link rel="stylesheet" href="style.css">
-  <script defer src="sources.js?v=2"></script>
-  <script defer src="interview.js"></script>
+  <script defer src="sources.js?v=3"></script>
+  <script defer src="interview.js?v=3"></script>
   <script defer src="app.js?v=2"></script>
 </head>
 <body>
@@ -148,9 +148,16 @@
 .\.venv\Scripts\Activate.ps1
 # Linux / macOS
 source .venv/bin/activate
-pip install -r requirements.txt</pre><p>Выберите команду активации для своей системы.</p></article>
-        <article><h3>Запустите три компонента</h3><dl><dt><code>make run-proxy</code></dt><dd>Введите порт <code>8000</code>.</dd><dt><code>make run-backend</code></dt><dd>Введите <code>8001</code> и <code>http://127.0.0.1:8000</code>. Для второго бэкенда повторите команду с портом <code>8002</code>.</dd><dt><code>make run-client</code></dt><dd>Введите тот же URL прокси. Повторите команду, чтобы увидеть другой <code>backend_id</code>.</dd></dl></article>
+python -m pip install -r requirements.txt</pre><p>Выберите команду активации для своей системы.</p></article>
+        <article><h3>Запустите три компонента</h3><dl><dt><code>make run-proxy</code></dt><dd>Введите порт <code>8000</code>.</dd><dt><code>make run-backend</code></dt><dd>Введите <code>8001</code> и <code>http://127.0.0.1:8000</code>. Для второго бэкенда повторите команду с портом <code>8002</code>.</dd><dt><code>make run-client</code></dt><dd>Дождитесь сообщения об успешной регистрации от обоих бэкендов. Запустите клиент и введите тот же URL прокси.</dd></dl></article>
       </div>
+      <article class="theory-reading">
+        <h3>Проверьте ответы</h3>
+        <p>Клиент напечатает словарь с ответом бэкенда и завершится.</p>
+        <pre class="code">{'message': 'PONG', 'backend_id': '462ad560-2f62-4cca-8afa-9aa8309da76b'}</pre>
+        <p>Если оба бэкенда только что зарегистрировались, запустите клиент четыре раза. Каждый <code>backend_id</code> должен появиться дважды. Порядок ответов может различаться.</p>
+        <p>Для штатной остановки нажмите <code>Ctrl+C</code> в терминале бэкенда. Он отправит <code>POST /unregister</code> на прокси. Остановите прокси после бэкендов.</p>
+      </article>
       <h3 class="subheading">Что используем</h3>
       <dl class="libraries"><div><dt>Flask</dt><dd>Маршруты, HTTP-запросы и JSON-ответы.</dd></div><div><dt>Werkzeug</dt><dd>HTTP-сервер бэкенда, который можно явно остановить.</dd></div><div><dt>Requests</dt><dd>Клиентские HTTP-запросы, таймауты и ошибки соединения.</dd></div><div><dt>Стандартные модули</dt><dd><code>threading</code> — потоки и блокировка, <code>uuid</code> — ID, <code>random</code> — выбор при равенстве, <code>urllib.parse</code> — разбор URL.</dd></div></dl>
     </section>
