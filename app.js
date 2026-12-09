@@ -51,7 +51,7 @@ const lessons = [
       "Счётчик хранит число направленных попыток за время регистрации. Он не уменьшается после ответа. Два последовательных прохода по списку дают O(n) на один выбор."
     ],
     sample: 'До запроса       A = 2   B = 1\nВыбран B\nПосле выбора     A = 2   B = 2\nСледующий выбор  случайный среди A и B',
-    file: "proxy.py", from: "        # Выбор и увеличение", to: "            selected['requests_count'] += 1"
+    file: "proxy.py", from: "    while True:", to: "            selected['requests_count'] += 1"
   },
   {
     id: "forward",
@@ -62,7 +62,7 @@ const lessons = [
       "Прокси возвращает клиенту тело, HTTP-статус и Content-Type из ответа бэкенда. Запрос выполняется вне блокировки, и другие обработчики могут одновременно работать с реестром."
     ],
     sample: 'HTTP/1.1 200 OK\nContent-Type: application/json\n\n{"message":"PONG","backend_id":"backend-a"}',
-    file: "proxy.py", from: "        # Во время сетевого ожидания", to: "        except(requests.exceptions.ConnectionError", trim: 1
+    file: "proxy.py", from: "        try:", to: "        except(requests.exceptions.ConnectionError", trim: 1
   },
   {
     id: "fail",
